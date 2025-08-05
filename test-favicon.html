@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favicon Test - Happy Birthday Website</title>
+
+    <!-- Favicon links -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="mask-icon" href="/favicon.svg" color="#DC143C" />
+    <meta name="theme-color" content="#FF69B4" />
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #FFB6C1, #FFC0CB);
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        h1 {
+            color: #DC143C;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .heart {
+            font-size: 2em;
+            color: #FF69B4;
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .test-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #28a745;
+        }
+        .test-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+        .status {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 12px;
+        }
+        .pass { background: #28a745; }
+        .fail { background: #dc3545; }
+        .warning { background: #ffc107; color: #333; }
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #2196f3;
+            margin: 20px 0;
+        }
+        .favicon-preview {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        .favicon-item {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .favicon-item img {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .instructions {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #28a745;
+            margin: 20px 0;
+        }
+        code {
+            background: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><span class="heart">💖</span> Favicon Test <span class="heart">💖</span></h1>
+        <p style="text-align: center; color: #FF69B4; font-size: 1.2em;">
+            Testing favicon implementation for the Happy Birthday website
+        </p>
+
+        <div class="favicon-preview">
+            <div class="favicon-item">
+                <img src="/favicon-16x16.png" alt="16x16 favicon" width="16" height="16">
+                <div>16x16</div>
+            </div>
+            <div class="favicon-item">
+                <img src="/favicon-32x32.png" alt="32x32 favicon" width="32" height="32">
+                <div>32x32</div>
+            </div>
+            <div class="favicon-item">
+                <img src="/apple-touch-icon.png" alt="Apple touch icon" width="64" height="64">
+                <div>Apple Touch</div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🧪 Favicon Tests</h3>
+            <div id="test-results">
+                <!-- Tests will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <div class="info">
+            <h4>📖 How to Verify Favicon</h4>
+            <ol>
+                <li><strong>Browser Tab:</strong> Look at the browser tab - you should see a heart icon</li>
+                <li><strong>Bookmarks:</strong> Bookmark this page - the heart should appear in bookmarks</li>
+                <li><strong>Mobile:</strong> Add to home screen on mobile - heart icon should appear</li>
+                <li><strong>Developer Tools:</strong> Check Network tab for favicon requests</li>
+            </ol>
+        </div>
+
+        <div class="instructions">
+            <h4>✅ Expected Results</h4>
+            <ul>
+                <li>Heart icon appears in browser tab</li>
+                <li>All favicon files load without 404 errors</li>
+                <li>Different sizes display correctly</li>
+                <li>Icon appears when bookmarking</li>
+                <li>Mobile home screen icon works</li>
+            </ul>
+        </div>
+
+        <div style="background: #fff3cd; padding: 15px; border-radius: 8px; border-left: 5px solid #ffc107; margin: 20px 0;">
+            <h4>⚠️ Troubleshooting</h4>
+            <p>If favicon doesn't appear:</p>
+            <ul>
+                <li>Clear browser cache (Ctrl+F5 or Cmd+Shift+R)</li>
+                <li>Try incognito/private browsing mode</li>
+                <li>Check browser developer tools for 404 errors</li>
+                <li>Ensure files exist in public/ directory</li>
+                <li>Wait up to 5 minutes for browser cache to refresh</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; color: #FF69B4;">
+            <p><strong>💕 Made with love for your special birthday surprise! 💕</strong></p>
+        </div>
+    </div>
+
+    <script>
+        // Test favicon implementation
+        function runFaviconTests() {
+            const testResults = document.getElementById('test-results');
+            const tests = [
+                {
+                    name: 'favicon.ico exists',
+                    url: '/favicon.ico'
+                },
+                {
+                    name: 'favicon-32x32.png exists',
+                    url: '/favicon-32x32.png'
+                },
+                {
+                    name: 'favicon-16x16.png exists',
+                    url: '/favicon-16x16.png'
+                },
+                {
+                    name: 'apple-touch-icon.png exists',
+                    url: '/apple-touch-icon.png'
+                },
+                {
+                    name: 'favicon.svg exists',
+                    url: '/favicon.svg'
+                }
+            ];
+
+            testResults.innerHTML = '<p>Running tests...</p>';
+
+            Promise.all(tests.map(test =>
+                fetch(test.url)
+                    .then(response => ({
+                        ...test,
+                        status: response.ok ? 'pass' : 'fail',
+                        statusCode: response.status
+                    }))
+                    .catch(() => ({
+                        ...test,
+                        status: 'fail',
+                        statusCode: 'Error'
+                    }))
+            )).then(results => {
+                testResults.innerHTML = results.map(result => `
+                    <div class="test-item">
+                        <div class="status ${result.status}">
+                            ${result.status === 'pass' ? '✓' : '✗'}
+                        </div>
+                        <div>
+                            <strong>${result.name}</strong><br>
+                            <small style="color: #666;">
+                                Status: ${result.statusCode} | URL: ${result.url}
+                            </small>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Add overall status
+                const passedTests = results.filter(r => r.status === 'pass').length;
+                const totalTests = results.length;
+
+                testResults.innerHTML += `
+                    <div style="margin-top: 20px; padding: 15px; border-radius: 8px; text-align: center; ${
+                        passedTests === totalTests
+                            ? 'background: #d4edda; color: #155724; border: 1px solid #c3e6cb;'
+                            : 'background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;'
+                    }">
+                        <strong>
+                            ${passedTests === totalTests ? '🎉 All tests passed!' : `⚠️ ${passedTests}/${totalTests} tests passed`}
+                        </strong>
+                    </div>
+                `;
+            });
+        }
+
+        // Check if favicon appears in tab
+        function checkTabFavicon() {
+            const favicon = document.querySelector('link[rel="icon"]');
+            if (favicon) {
+                console.log('✅ Favicon link found in head');
+            } else {
+                console.log('❌ No favicon link found in head');
+            }
+        }
+
+        // Run tests when page loads
+        window.addEventListener('load', () => {
+            runFaviconTests();
+            checkTabFavicon();
+
+            // Log to console for debugging
+            console.log('💖 Happy Birthday Website - Favicon Test Results');
+            console.log('Check the browser tab for the heart icon!');
+        });
+    </script>
+</body>
+</html>
